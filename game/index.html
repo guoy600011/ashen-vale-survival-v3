@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashen Vale — Survive Three Nights and Signal for Rescue</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hud" style="display:none">
+    <div id="bars">
+      <div class="bar-row"><span class="bar-label">Health</span>
+        <div class="bar"><div id="health-fill" class="fill health"></div></div>
+        <span id="health-num" class="bar-num">100</span></div>
+      <div class="bar-row"><span class="bar-label">Hunger</span>
+        <div class="bar"><div id="hunger-fill" class="fill hunger"></div></div>
+        <span id="hunger-num" class="bar-num">100</span></div>
+      <div class="bar-row"><span class="bar-label">Thirst</span>
+        <div class="bar"><div id="thirst-fill" class="fill thirst"></div></div>
+        <span id="thirst-num" class="bar-num">100</span></div>
+    </div>
+    <div id="day-label">Day 1 — Day</div>
+    <div id="rescue-line">Rescue: raise a signal pyre (5) by the fire</div>
+    <div id="toast"></div>
+    <div id="gather-bar" style="display:none"><div class="fill"></div></div>
+    <div id="dock">
+      <div id="pack">
+        <div class="slot"><span class="icon wood"></span><b id="inv-wood">0</b><i>Wood</i></div>
+        <div class="slot"><span class="icon stone"></span><b id="inv-stone">0</b><i>Stone</i></div>
+        <div class="slot"><span class="icon berry"></span><b id="inv-berry">0</b><i>Berries</i></div>
+        <div class="slot"><span class="icon fiber"></span><b id="inv-fiber">0</b><i>Fiber</i></div>
+        <div class="slot"><span class="icon water"></span><b id="inv-water">0</b><i>Water</i></div>
+        <div class="slot"><span class="icon torch"></span><b id="inv-torch">0</b><i>Torches</i></div>
+      </div>
+      <div id="crafts">
+        <button id="craft-torch" class="craft"><b>1 · Torch</b><span class="cost"></span></button>
+        <button id="craft-spikes" class="craft"><b>2 · Spike trap</b><span class="cost"></span></button>
+        <button id="craft-shelter" class="craft"><b>3 · Shelter</b><span class="cost"></span></button>
+        <button id="craft-fence" class="craft"><b>4 · Palisade</b><span class="cost"></span></button>
+        <button id="craft-pyre" class="craft"><b>5 · Signal pyre</b><span class="cost"></span></button>
+        <button id="eat-btn" class="craft eat"><b>Q · Eat berry</b><span class="cost">+26 hunger</span></button>
+        <button id="drink-btn" class="craft drink"><b>R · Drink water</b><span class="cost">+35 thirst</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="title-screen" class="overlay">
+    <h1>ASHEN VALE</h1>
+    <p class="tag">Three nights. One fire. A signal to bring them home.</p>
+    <div class="how">
+      <p><b>WASD / arrows</b> — walk &nbsp;·&nbsp; <b>Mouse</b> — aim the hatchet &nbsp;·&nbsp; <b>Click / Space</b> — swing</p>
+      <p><b>E</b> — gather wood, stone, berries, fiber; kneel at the pond to fill your waterskin &nbsp;·&nbsp; <b>1 / 2 / 3 / 4 / 5</b> — torch, spike trap, shelter, palisade, signal pyre &nbsp;·&nbsp; <b>Q</b> — eat a berry &nbsp;·&nbsp; <b>R</b> — drink water</p>
+      <p>Gather by day. The wolves come at night — the firelight keeps them back, the torch keeps them off you. Raise a palisade and they must chew through it first.</p>
+      <p>Hunger and thirst are the slow clocks: berries feed you, the pond waters you, and a dry forager does not heal.</p>
+      <p>From the second night something bigger walks out of the trees. It is not scared of the light, and it smashes a palisade to splinters. Meet it with the hatchet.</p>
+      <p>Raise a signal pyre by the fire, survive three nights, and dawn brings rescue. No pyre, no rescue — the nights just keep coming.</p>
+    </div>
+    <button id="start-btn">Light the fire</button>
+  </div>
+
+  <div id="over-screen" class="overlay" style="display:none">
+    <h1>THE VALE KEEPS HER</h1>
+    <p id="over-line" class="tag"></p>
+    <p id="over-stats" class="stats"></p>
+    <button id="retry-btn">Try again</button>
+  </div>
+
+  <div id="win-screen" class="overlay" style="display:none">
+    <h1>THE VALE IS YOURS</h1>
+    <p id="win-line" class="tag"></p>
+    <p id="win-stats" class="stats"></p>
+    <button id="again-btn">Play again</button>
+  </div>
+</div>
+<script type="module">
+import { boot } from './src/main.js';
+boot(document.getElementById('game'));
+</script>
+</body>
+</html>
