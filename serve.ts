@@ -22,7 +22,7 @@ const MIME: Record<string, string> = {
 
 createServer((request, response) => {
   const url = new URL(request.url ?? '/', 'http://localhost').pathname;
-  const path = resolve(join(root, normalize(url).replace(/^(\.\.[\/\\])+/, '')));
+  const path = resolve(join(root, normalize(url).replace(/^(\.\.[/\\])+/, '')));
   if (!path.startsWith(root + sep) && path !== root) {
     response.writeHead(403);
     response.end('outside game/');
